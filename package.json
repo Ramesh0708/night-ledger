@@ -1,0 +1,30 @@
+{
+  "name": "night-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Night Ledger — hotel revenue-system incident triage for Jira. A Forge app for Codegeist 2026.",
+  "scripts": {
+    "lint": "tsc --noEmit",
+    "test": "tsx --test test/triage.test.ts test/adf.test.ts",
+    "demo": "tsx scripts/demo.ts",
+    "forge:check": "node scripts/forge-check.cjs",
+    "forge:lint": "forge lint"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/bridge": "^7.4.0",
+    "@forge/react": "^12.6.0",
+    "@forge/resolver": "^2.0.2",
+    "@types/react": "^18.3.18",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@forge/cli": "^16.0.0",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}

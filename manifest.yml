@@ -1,0 +1,132 @@
+modules:
+  jira:issuePanel:
+    - key: night-ledger-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Night Ledger
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:issueContext:
+    - key: night-ledger-context
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Night Ledger
+      label: Revenue desk
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      dynamicProperties:
+        function: issue-context-status
+  jira:projectPage:
+    - key: night-ledger-desk
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Night Ledger
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: night-ledger-agent
+      name: Night Ledger
+      description: Triages hotel revenue-system incidents on the open Jira work item.
+      prompt: resource:agent-prompt;prompts/agent-prompt.txt
+      conversationStarters:
+        - Triage the work item I have open
+        - What should I check for a rate parity breach?
+        - Draft the shift note and wait for me to confirm
+      actions:
+        - triage-issue
+        - explain-playbook
+        - post-shift-note
+      skills:
+        - night-ledger-triage
+      followUpPrompt: >
+        Offer to post the shift note only if the user has not already agreed, or offer the playbook for the other class when the call was split. Do not invent facts.
+  rovo:skill:
+    - key: night-ledger-triage
+      source:
+        dir: skills/night-ledger-triage
+      dependencies:
+        tools:
+          - triage-issue
+          - explain-playbook
+          - post-shift-note
+  rovo:mcp:
+    - key: night-ledger-mcp
+      name: Night Ledger tools
+      tools:
+        - triage-issue
+        - explain-playbook
+        - post-shift-note
+  action:
+    - key: triage-issue
+      name: Triage revenue incident
+      function: triage-issue-fn
+      actionVerb: GET
+      description: Read a Jira work item and return the class, exposure, missing facts, playbook, and shift note.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: Jira work item key, such as SUP-12. Leave empty to use the work item currently open in Jira.
+        sampleId:
+          title: Fictional sample id
+          type: string
+          required: false
+          description: Optional id of a built-in fictional incident. Do not pass this when a real work item should be read.
+    - key: explain-playbook
+      name: Explain incident playbook
+      function: explain-playbook-fn
+      actionVerb: GET
+      description: Return the general playbook for one incident class, or the class list if the name is unknown.
+      inputs:
+        classId:
+          title: Incident class
+          type: string
+          required: false
+          description: Class id or alias, such as parity, ari, restriction, reservation, oversell, group, mapping, or payment.
+    - key: post-shift-note
+      name: Post shift note
+      function: post-shift-note-fn
+      actionVerb: CREATE
+      description: Post the shift note as a Jira comment. Set confirm to true only after the user agrees.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: true
+          description: Jira work item key the shift note should be posted on.
+        confirm:
+          title: Confirm post
+          type: boolean
+          required: true
+          description: Must be true. Set it only after the user has explicitly agreed to post the shift note.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: issue-context-status
+      handler: index.issueContextStatus
+    - key: triage-issue-fn
+      handler: index.triageIssue
+    - key: explain-playbook-fn
+      handler: index.explainPlaybook
+    - key: post-shift-note-fn
+      handler: index.postShiftNote
+resources:
+  - key: main
+    path: src/frontend/index.tsx
+  - key: agent-prompt
+    path: resources/agent
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  # forge register replaces this placeholder. Run it once. A second run creates a new app.
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
