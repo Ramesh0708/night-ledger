@@ -42,7 +42,9 @@ modules:
       skills:
         - night-ledger-triage
       followUpPrompt: >
-        Offer to post the shift note only if the user has not already agreed, or offer the playbook for the other class when the call was split. Do not invent facts.
+        Offer to post the shift note only if the user has not already agreed, or
+        offer the playbook for the other class when the call was split. Do not
+        invent facts.
   rovo:skill:
     - key: night-ledger-triage
       source:
@@ -64,34 +66,40 @@ modules:
       name: Triage revenue incident
       function: triage-issue-fn
       actionVerb: GET
-      description: Read a Jira work item and return the class, exposure, missing facts, playbook, and shift note.
+      description: Read a Jira work item and return the class, exposure, missing
+        facts, playbook, and shift note.
       inputs:
         issueKey:
           title: Work item key
           type: string
           required: false
-          description: Jira work item key, such as SUP-12. Leave empty to use the work item currently open in Jira.
+          description: Jira work item key, such as SUP-12. Leave empty to use the work
+            item currently open in Jira.
         sampleId:
           title: Fictional sample id
           type: string
           required: false
-          description: Optional id of a built-in fictional incident. Do not pass this when a real work item should be read.
+          description: Optional id of a built-in fictional incident. Do not pass this when
+            a real work item should be read.
     - key: explain-playbook
       name: Explain incident playbook
       function: explain-playbook-fn
       actionVerb: GET
-      description: Return the general playbook for one incident class, or the class list if the name is unknown.
+      description: Return the general playbook for one incident class, or the class
+        list if the name is unknown.
       inputs:
         classId:
           title: Incident class
           type: string
           required: false
-          description: Class id or alias, such as parity, ari, restriction, reservation, oversell, group, mapping, or payment.
+          description: Class id or alias, such as parity, ari, restriction, reservation,
+            oversell, group, mapping, or payment.
     - key: post-shift-note
       name: Post shift note
       function: post-shift-note-fn
       actionVerb: CREATE
-      description: Post the shift note as a Jira comment. Set confirm to true only after the user agrees.
+      description: Post the shift note as a Jira comment. Set confirm to true only
+        after the user agrees.
       inputs:
         issueKey:
           title: Work item key
@@ -102,7 +110,8 @@ modules:
           title: Confirm post
           type: boolean
           required: true
-          description: Must be true. Set it only after the user has explicitly agreed to post the shift note.
+          description: Must be true. Set it only after the user has explicitly agreed to
+            post the shift note.
   function:
     - key: resolver
       handler: index.handler
@@ -124,8 +133,7 @@ app:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
-  # forge register replaces this placeholder. Run it once. A second run creates a new app.
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/63f02cc1-2592-4cd8-9d3a-d112f72956e9
 permissions:
   scopes:
     - read:jira-work
