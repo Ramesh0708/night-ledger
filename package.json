@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Night Ledger — hotel revenue-system incident triage for Jira. A Forge app for Codegeist 2026.",
+  "license": "MIT",
   "scripts": {
     "lint": "tsc --noEmit",
     "test": "tsx --test test/triage.test.ts test/adf.test.ts",
