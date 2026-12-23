@@ -245,3 +245,7 @@ src/frontend/                UI Kit issue panel, context, project page
 skills/night-ledger-triage/  Rovo skill
 resources/agent/prompts/     Rovo agent prompt
 ```
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
